@@ -1,0 +1,31 @@
+{
+  "name": "handroll",
+  "version": "1.0.0",
+  "description": "```plain\r handroll/\r ├── package.json / tsconfig.json / .env        # 工程配置\r ├── handroll.config.ts                          # 模型/密钥/权限模式配置\r ├── AGENTS.md                                   # 持久化指令文件（领域注入点）\r │\r ├── src/\r │   ├── cli.ts            # 入口：参数解析、REPL 交互（D5 起持续完善）\r │   │\r │   ├── core/             # ① Agent 内核：模型 ↔ 循环 ↔ 工具\r │   │   ├── llm.ts        #   裸API客户端+SSE解析+重试+采样（D4）\r │   │   ├── loop.ts       #   agent 主循环 while（D5）\r │   │   ├── context.ts    #   system prompt/工具说明/消息组装（D7）\r │   │   └── tools/\r │   │       ├── registry.ts   # 工具注册表 name/schema/execute（D6）\r │   │       ├── fs.ts         # read/write/edit/list\r │   │       ├── command.ts    # run_command（危险工具，配 guard）\r │   │       ├── finish.ts\r │   │       └── knowledge/    # RAG 工具（D8-10）\r │   │           ├── embed.ts / chunker.ts / rag.ts\r │   │\r │   ├── harness/          # ② Harness 层：可信可控可恢复\r │   │   ├── session.ts    #   append-only JSONL 事件日志（D11）\r │   │   ├── derive.ts     #   从日志投影模型可见消息（D12）\r │   │   ├── memory.ts     #   三层记忆（D13）\r │   │   ├── compaction.ts #   snip→compact 渐进压缩（D14）\r │   │   ├── guard.ts      #   权限四关卡：审批/超时/重复提醒（D15）\r │   │   ├── hooks.ts      #   PreToolUse/Stop 生命周期钩子（D16）\r │   │   ├── cost.ts       #   token/成本追踪（D17）\r │   │   └── resilience.ts #   重试/熔断/取消传播（D22）\r │   │\r │   ├── server.ts         # ③ 服务层：SSE 事件流（D21）\r │   ├── ratelimit.ts      # ④ 治理层：限流（D23）\r │   └── cache.ts          #    语义缓存（D23）\r │\r ├── evals/                # ⑤ 评测层\r │   ├── dataset.jsonl     #   任务评测集（D18）\r │   ├── metrics.ts        #   完成率/忠实度/引用准确率/拒答率（D19）\r │   └── run.ts            #   npm run eval，失败非零退出（D20）\r │\r ├── sessions/             # 运行期生成：每个会话一个 JSONL（事实源）\r ├── memory/               # MEMORY.md 索引 + 按需记忆层文件\r ├── knowledge/            # 领域文档（换业务=换这里+AGENTS.md，零代码）\r └── hooks/                # 用户自定义钩子脚本\r ```",
+  "main": "dist/index.js",
+  "bin": {
+    "handroll": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alallas/handroll.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alallas/handroll/issues"
+  },
+  "homepage": "https://github.com/alallas/handroll#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

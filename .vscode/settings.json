@@ -1,0 +1,28 @@
+{
+  "github.copilot.enable": {
+    "*": true,
+    "typescript": false,
+    "typescriptreact": false,
+    "javascript": false,
+    "javascriptreact": false,
+    "html": false,
+    "json": false,
+    "jsonc": false,
+    "sql": false,
+    "css": false,
+    "scss": false,
+    "less": false,
+    "vue": false,
+    "svelte": false,
+    "astro": false,
+    "python": false,
+    "go": false,
+    "rust": false,
+    "java": false,
+    "csharp": false,
+    "php": false,
+    "ruby": false,
+    "shellscript": false,
+    "dockerfile": false
+  }
+}

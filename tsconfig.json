@@ -1,0 +1,44 @@
+{
+  // 编译 src 目录下所有文件
+  "include": [
+    "src"
+  ],
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // 文件路径映射
+    "rootDir": "./src", // src是根源，输出的dist的目录结构以src的目录结构为准
+    "outDir": "./dist", // 输出到dist文件夹
+    
+    // 环境设置(https://aka.ms/tsconfig/module)
+    "module": "nodenext", // nodenext表示根据package.json中的type字段决定是esm还是commonJS，总之tsconfig和package.json要对齐
+    "target": "esnext",
+    // 让ts识别nodejs的全局变量和类型（npm install -D @types/node）
+    "types": [
+      "node"
+    ],
+    // "lib": ["esnext"],
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}
