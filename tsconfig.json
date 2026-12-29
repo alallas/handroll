@@ -10,7 +10,9 @@
     "outDir": "./dist", // 输出到dist文件夹
     
     // 环境设置(https://aka.ms/tsconfig/module)
-    "module": "nodenext", // nodenext表示根据package.json中的type字段决定是esm还是commonJS，总之tsconfig和package.json要对齐
+    // nodenext表示根据package.json中的type字段决定是esm还是commonJS，总之tsconfig和package.json要对齐
+    // 但是import的时候需要写.js而不是.ts
+    "module": "nodenext", 
     "target": "esnext",
     // 让ts识别nodejs的全局变量和类型（npm install -D @types/node）
     "types": [

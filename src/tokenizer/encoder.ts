@@ -67,14 +67,14 @@ function replace(ids: number[], toBeReplacedPair: string | null, targetId: numbe
 // 循环多次，固定轮次内循环执行【全局找pair->全局替换pair】
 function bef(ids: number[]) {
     let i = 0
-    const vocab = {} as Record<number, string>
+    const vocab = new Map() as Map<number, string>
 
     while (i <= turn) {
         const pairs = getPair(ids)
         if (!pairs) break
         const key = findBestPair(pairs)
         if (!key) break
-        vocab[startIndex + i] = key
+        vocab.set(startIndex + i, key)
         ids = replace(ids, key, startIndex + i)
         i++
     }

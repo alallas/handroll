@@ -7,15 +7,15 @@
 // 继续遍历275的
 // 直到256，然后把整个文本用decode utf8的方式转成字符串
 
-const vocab = JSON.parse(require('./vocab.json'))
+type Vocab = Map<number, string>
 
-function replaceId(ids: number[], targetId: number) {
+function replaceId(vocab: Vocab, ids: number[], targetId: number) {
     const copyedIds = []
     for (const id of ids) {
         if (id === targetId) {
-            const toReplaceToken = vocab[targetId]
+            const toReplaceToken = vocab.get(targetId)
             if (toReplaceToken) {
-                copyedIds.push(...(toReplaceToken.split(',').map(i => parseInt(i, 10))))
+                copyedIds.push(...(toReplaceToken.split(',').map((i:string) => parseInt(i, 10))))
                 continue
             }
         }
@@ -26,13 +26,13 @@ function replaceId(ids: number[], targetId: number) {
 
 
 
-function inverseBef(ids: number[]) {
+function inverseBef(ids: number[], vocab: Vocab) {
     const startIndex = 256
-    const vocabSize = startIndex + Object.values(vocab).length
+    const vocabSize = startIndex + vocab.size
     let i = vocabSize
 
     while (i >= startIndex) {
-        ids = replaceId(ids, i)
+        ids = replaceId(vocab, ids, i)
         i--
     }
     return ids
@@ -41,8 +41,8 @@ function inverseBef(ids: number[]) {
 
 
 
-function startToDecode(ids: number[]) {
-    const reverseIds = inverseBef(ids)
+function startToDecode(ids: number[], vocab: Vocab) {
+    const reverseIds = inverseBef(ids, vocab)
     const decoder = new TextDecoder();
     const str = decoder.decode(Buffer.from(reverseIds));
     return str
