@@ -25,6 +25,7 @@
   "homepage": "https://github.com/alallas/handroll#readme",
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "nodemon": "^3.1.14",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
