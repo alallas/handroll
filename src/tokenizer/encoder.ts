@@ -1,0 +1,99 @@
+// encode：把文本转化为token
+
+type NewToken = Map<string, number>
+
+const turn = 20
+const startIndex = 256
+
+// 1. 遍历整个文本，统计出现的所有成对文本
+// Q：为啥是以两个两个连起来这样找，而不是三个三个？
+// A：因为后面会不断重复【换词】这个过程，两个两个合并是最小的单位，反正都要重复了，后面合并多了两个两个合并和四个四个合并没区别
+function getPair(ids: number[]): NewToken | null {
+    if (ids.length === 1) return null
+    const pairs = new Map() as NewToken
+    for (let i = 0; i < ids.length - 1; i++) {
+        const key = `${ids[i]},${ids[i + 1]}`
+        pairs.set(key, (pairs.get(key) ?? 0) + 1)
+    }
+    return pairs
+}
+
+// 找到频率最高的pair
+function findBestPair(pairs: NewToken): string | null {
+    let maxCount = 0
+    let bestPair = null
+    for (const [pair, count] of pairs) {
+        if (count > maxCount) {
+            maxCount = count
+            bestPair = pair
+        }
+    }
+    return bestPair
+}
+
+// const pair = getPair(ids)
+// console.log(pair)
+// console.log(sortPair(pair))
+
+
+
+
+// 2. 遍历整个文本，把所有找到的【匹配的成对词】换成【目标新词】
+function replace(ids: number[], toBeReplacedPair: string | null, targetId: number): number[] {
+    let i = 0
+    const copyedIds = []
+    while (i < ids.length) {
+        const id = ids[i]
+        if (id === undefined) throw new Error('报错')
+        if (i === ids.length - 1) {
+            copyedIds.push(id)
+            break
+        }
+        const key = `${id},${ids[i + 1]}`
+        if (key === toBeReplacedPair) {
+            copyedIds.push(targetId)
+            i += 2
+        } else {
+            copyedIds.push(id)
+            i++
+        }
+    }
+    return copyedIds
+}
+
+
+
+
+// 循环多次，固定轮次内循环执行【全局找pair->全局替换pair】
+function bef(ids: number[]) {
+    let i = 0
+    const vocab = {} as Record<number, string>
+
+    while (i <= turn) {
+        const pairs = getPair(ids)
+        if (!pairs) break
+        const key = findBestPair(pairs)
+        if (!key) break
+        vocab[startIndex + i] = key
+        ids = replace(ids, key, startIndex + i)
+        i++
+    }
+    return { vocab, ids }
+}
+
+
+function startToEncode(rawText: string) {
+    if (!rawText) throw new Error('空文本')
+    // 首先转成utf8的编码格式
+    // const buf = Buffer.from(rawText, "utf8");
+
+    const encoder = new TextEncoder();
+    const ids = [...encoder.encode(rawText)];
+
+    // 执行bite encoding fair
+    return bef(ids)
+}
+
+
+
+export default startToEncode
