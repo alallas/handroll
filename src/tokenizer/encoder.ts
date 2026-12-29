@@ -1,5 +1,7 @@
 // encode：把文本转化为token
 
+// ================训练================
+
 type NewToken = Map<string, number>
 
 const turn = 20
@@ -95,5 +97,32 @@ function startToEncode(rawText: string) {
 }
 
 
+// ================推理================
+
+function transferWhenInference(ids: number[], vocab: Map<number, string>) {
+    let i = 0
+    while (i <= turn) {
+        const key = vocab.get(startIndex + i)
+        if (!key) break
+        ids = replace(ids, key, startIndex + i)
+        i++
+    }
+    return ids
+}
+
+function encodeWithVocab(rawText: string, vocab: Map<number, string>) {
+    if (!rawText) throw new Error('空文本')
+
+    const encoder = new TextEncoder();
+    const ids = [...encoder.encode(rawText)];
+    return transferWhenInference(ids, vocab)
+}
+
+
 
 export default startToEncode
+export {
+    encodeWithVocab
+}
+
+
