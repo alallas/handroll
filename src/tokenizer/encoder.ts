@@ -1,10 +1,9 @@
 // encode：把文本转化为token
 
-// ================训练================
+// ================训练-基础版本================
 
 type NewToken = Map<string, number>
 
-const turn = 20
 const startIndex = 256
 
 // 1. 遍历整个文本，统计出现的所有成对文本
@@ -66,18 +65,19 @@ function replace(ids: number[], toBeReplacedPair: string | null, targetId: numbe
 
 
 
+// byte pair encoding
 // 循环多次，固定轮次内循环执行【全局找pair->全局替换pair】
-function bef(ids: number[], turn: number) {
+function bpe(ids: number[], turn: number) {
     let i = 0
     const vocab = new Map() as Map<number, string>
 
-    while (i <= turn) {
+    while (i < turn) {
         const pairs = getPair(ids)
         if (!pairs) break
-        const key = findBestPair(pairs)
-        if (!key) break
-        vocab.set(startIndex + i, key)
-        ids = replace(ids, key, startIndex + i)
+        const pair = findBestPair(pairs)
+        if (!pair) break
+        vocab.set(startIndex + i, pair)
+        ids = replace(ids, pair, startIndex + i)
         i++
     }
     return { vocab, ids }
@@ -93,19 +93,25 @@ function startToEncode(rawText: string, turn: number) {
     const ids = [...encoder.encode(rawText)];
 
     // 执行bite encoding fair
-    return bef(ids, turn)
+    return bpe(ids, turn)
 }
+
+
+
+// ================训练-进阶1版本================
+// 先用正则（英文里面的's、空格+词、）把各个部分的词分割出来，得到一个chunkList，
+// 分别对每个chunk执行【固定轮次的找pair+换词】的过程，
+// 最后把所有mergedChunk进行concat起来
+
+
 
 
 // ================推理================
 
 function transferWhenInference(ids: number[], vocab: Map<number, string>) {
-    let i = 0
-    while (i <= vocab.size) {
-        const key = vocab.get(startIndex + i)
-        if (!key) break
-        ids = replace(ids, key, startIndex + i)
-        i++
+    // 这里依赖vocab是有序的，按照从小到大的顺序
+    for (const [id, pair] of vocab) {
+        ids = replace(ids, pair, id)
     }
     return ids
 }

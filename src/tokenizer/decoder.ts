@@ -26,7 +26,7 @@ function replaceId(vocab: Vocab, ids: number[], targetId: number) {
 
 
 
-function inverseBef(ids: number[], vocab: Vocab) {
+function inverseBpe(ids: number[], vocab: Vocab) {
     const startIndex = 256
     const vocabSize = startIndex + vocab.size
     let i = vocabSize
@@ -42,7 +42,7 @@ function inverseBef(ids: number[], vocab: Vocab) {
 
 
 function startToDecode(ids: number[], vocab: Vocab) {
-    const reverseIds = inverseBef(ids, vocab)
+    const reverseIds = inverseBpe(ids, vocab)
     const decoder = new TextDecoder();
     const str = decoder.decode(Buffer.from(reverseIds));
     return str
