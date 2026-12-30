@@ -67,7 +67,7 @@ function replace(ids: number[], toBeReplacedPair: string | null, targetId: numbe
 
 
 // 循环多次，固定轮次内循环执行【全局找pair->全局替换pair】
-function bef(ids: number[]) {
+function bef(ids: number[], turn: number) {
     let i = 0
     const vocab = new Map() as Map<number, string>
 
@@ -84,7 +84,7 @@ function bef(ids: number[]) {
 }
 
 
-function startToEncode(rawText: string) {
+function startToEncode(rawText: string, turn: number) {
     if (!rawText) throw new Error('空文本')
     // 首先转成utf8的编码格式
     // const buf = Buffer.from(rawText, "utf8");
@@ -93,7 +93,7 @@ function startToEncode(rawText: string) {
     const ids = [...encoder.encode(rawText)];
 
     // 执行bite encoding fair
-    return bef(ids)
+    return bef(ids, turn)
 }
 
 
@@ -101,7 +101,7 @@ function startToEncode(rawText: string) {
 
 function transferWhenInference(ids: number[], vocab: Map<number, string>) {
     let i = 0
-    while (i <= turn) {
+    while (i <= vocab.size) {
         const key = vocab.get(startIndex + i)
         if (!key) break
         ids = replace(ids, key, startIndex + i)

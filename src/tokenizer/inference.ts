@@ -1,4 +1,4 @@
-import startToEncode, { encodeWithVocab } from './encoder.js'
+import { encodeWithVocab } from './encoder.js'
 import startToDecode from './decoder.js'
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const rawText = `泰勒·斯威夫特（Taylor Swift），1989年12月13日出�
 // __dirname在ts里面没有，只能这样模拟：
 // import.meta.url是 file:///C:/... 这种带协议头、用正斜杠的 URL 字符串，把他通过fileURLToPath转化成path的形式
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const vocabJson = fs.readFileSync(path.join(__dirname, '../../data/vocab.json'))
+const vocabJson = fs.readFileSync(path.join(__dirname, '../../data/vocab.json')).toString()
 const vocab = new Map(JSON.parse(vocabJson)) as Map<number, string>
 
 const ids = encodeWithVocab(rawText, vocab)
